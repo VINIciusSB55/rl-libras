@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rocket League Universe</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary: #F27121;
+            --secondary: #8A2BE2;
+            --dark: #1A1A2E;
+            --light: #F5F5F5;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            transition: background-color 0.5s;
+        }
+        
+        .theme-classic {
+            --primary: #F27121;
+            --secondary: #8A2BE2;
+            --dark: #1A1A2E;
+            --light: #F5F5F5;
+        }
+        
+        .theme-dark {
+            --primary: #8A2BE2;
+            --secondary: #00BFFF;
+            --dark: #0F0F1B;
+            --light: #E0E0E0;
+        }
+        
+        .theme-arena {
+            --primary: #FFA500;
+            --secondary: #FF4500;
+            --dark: #121212;
+            --light: #FFFFFF;
+        }
+        
+        .card {
+            backdrop-filter: blur(10px);
+            background-color: rgba(26, 26, 46, 0.7);
+            border-radius: 15px;
+            transition: transform 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .avatar {
+            border: 3px solid var(--primary);
+            transition: all 0.3s;
+        }
+        
+        .avatar:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px var(--primary);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .comment-box {
+            border-left: 3px solid var(--primary);
+            transition: all 0.3s;
+        }
+        
+        .comment-box:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+        
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+        }
+        
+        .mechanics-icon {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            margin-right: 15px;
+            color: var(--primary);
+            font-size: 24px;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .flex-wrap {
+                flex-direction: column;
+            }
+            
+            .avatar-container {
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body class="theme-classic">
+    <!-- VLibras Widget -->
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+    
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <header class="flex justify-between items-center mb-12">
+            <div class="flex items-center">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSCur7yqG5ae0DFVqUGU3TFeA-n7j4yS9dCOw&s" alt="Rocket League Logo" class="mr-4"/>
+                <h1 class="text-3xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">ROCKET LEAGUE UNIVERSE</h1>
+            </div>
+            <div class="flex space-x-4">
+                <button onclick="changeTheme('classic')" class="px-4 py-2 rounded-full btn-primary text-white">Classic</button>
+                <button onclick="changeTheme('dark')" class="px-4 py-2 rounded-full btn-primary text-white">Dark</button>
+                <button onclick="changeTheme('arena')" class="px-4 py-2 rounded-full btn-primary text-white">Arena</button>
+            </div>
+        </header>
+        
+        <!-- Profile Section -->
+        <section class="card p-8 mb-12">
+            <div class="flex flex-wrap items-center">
+                <div class="avatar-container flex flex-col items-center mr-12">
+                    <img src="https://avatars.githubusercontent.com/u/94744527?s=200&v=4" width="50" alt="Player Avatar - Custom Rocket League car with neon accents" class="rounded-full avatar w-48 h-48 object-cover mb-4"/>
+                    <div class="flex space-x-4">
+                        <button class="px-6 py-2 rounded-full btn-primary text-white">Editar Avatar</button>
+                        <button class="px-6 py-2 rounded-full bg-gray-700 text-white">Trocar Foto</button>
+                    </div>
+                </div>
+                
+                <div class="flex-1 min-w-0">
+                    <h2 class="text-2xl font-bold mb-2">sberse._.</h2>
+                    <p class="text-lg opacity-90 mb-4">Champion III | 750+ Hours | Main: Fennec</p>
+                    
+                    <div class="bg-gray-800 p-4 rounded-lg mb-4">
+                        <h3 class="font-bold text-primary mb-2">SOBRE MIM</h3>
+                        <p class="opacity-90">Jogador competitivo de Rocket League desde 2023. Especialista em air dribbles e rotation. Atualmente focado em aprimorar minhas mecânicas de speed flip e flip reset. Vamos jogar juntos!</p>
+                    </div>
+                    
+                    <div class="flex flex-wrap gap-4">
+                        <div class="bg-gray-800 p-3 rounded-lg flex-1 min-w-[120px]">
+                            <div class="text-secondary font-bold">MODOS FAVORITOS</div>
+                            <div class="mt-1">2v2 • 3v3 • 1v1</div>
+                        </div>
+                        <div class="bg-gray-800 p-3 rounded-lg flex-1 min-w-[120px]">
+                            <div class="text-secondary font-bold">ESTILO DE JOGO</div>
+                            <div class="mt-1">Ofensivo • Rotação Rápida</div>
+                        </div>
+                        <div class="bg-gray-800 p-3 rounded-lg flex-1 min-w-[120px]">
+                            <div class="text-secondary font-bold">REGIAO</div>
+                            <div class="mt-1">América do Sul (SAM)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Game Details Section -->
+        <section class="card p-8 mb-12">
+            <h2 class="text-2xl font-bold mb-6 pb-2 border-b-2 border-primary">DETALHES DO JOGO</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4 text-primary">INFORMAÇÕES GERAIS</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-center"><span class="w-[10px] h-[10px] bg-primary rounded-full mr-2"></span> <strong>Lançamento:</strong> 7 de julho de 2015</li>
+                        <li class="flex items-center"><span class="w-[10px] h-[10px] bg-primary rounded-full mr-2"></span> <strong>Desenvolvedor:</strong> Psyonix</li>
+                        <li class="flex items-center"><span class="w-[10px] h-[10px] bg-primary rounded-full mr-2"></span> <strong>Gênero:</strong> Esportes</li>
+                        <li class="flex items-center"><span class="w-[10px] h-[10px] bg-primary rounded-full mr-2"></span> <strong>Plataformas:</strong> PC, PlayStation, Xbox, Nintendo Switch</li>
+                        <li class="flex items-center"><span class="w-[10px] h-[10px] bg-primary rounded-full mr-2"></span> <strong>Modos:</strong> 1v1, 2v2, 3v3, 4v4, Modos Extras</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-4 text-primary">ESTATÍSTICAS ATUAIS</h3>
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>Jogadores Online:</span>
+                                <span>125,000+</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2.5">
+                                <div class="bg-primary h-2.5 rounded-full" style="width: 75%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>Partidas Hoje:</span>
+                                <span>4.2M+</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2.5">
+                                <div class="bg-primary h-2.5 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span>Torneios Ativos:</span>
+                                <span>320+</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2.5">
+                                <div class="bg-primary h-2.5 rounded-full" style="width: 60%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="video-container mb-8">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/OmMF9EDbmQQ?rel=0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            
+            <div class="bg-gray-800 p-4 rounded-lg flex items-center justify-between mb-8">
+                <div>
+                    <h3 class="text-xl font-bold text-primary mb-2">MUSICA OFICIAL</h3>
+                    <p class="opacity-90">Rocket League x Monstercat - Playlist Oficial</p>
+                </div>
+                <div class="flex space-x-4">
+                    <button id="playBtn" onclick="toggleMusic()" class="px-6 py-2 rounded-full btn-primary text-white">PLAY</button>
+                    <audio id="music" loop>
+                        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                    </audio>
+                </div>
+            </div>
+            
+            <div>
+                <h3 class="text-xl font-bold mb-4 text-primary">MAPAS POPULARES</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="relative group overflow-hidden rounded-lg h-32">
+                        <img src="https://images.steamusercontent.com/ugc/2276068616004693366/474A6A791C425436F7D3452392317E4D05F078D1/?imw=637&imh=358&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true" alt="Mapa DFH Stadium - Arena padrão com arquibancadas lotadas" class="w-full h-full object-cover group-hover:scale-110 transition duration-300"/>
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-3">
+                            <div class="font-bold">DFH Stadium</div>
+                        </div>
+                    </div>
+                    <div class="relative group overflow-hidden rounded-lg h-32">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJUe5Acbo6FGaBcQfiNFNNvfOGE3w6Xi22lA&s" alt="Mapa Mannfield - Arena aberta com céu noturno estrelado" class="w-full h-full object-cover group-hover:scale-110 transition duration-300"/>
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-3">
+                            <div class="font-bold">Mannfield</div>
+                        </div>
+                    </div>
+                    <div class="relative group overflow-hidden rounded-lg h-32">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcScyCCe0Y4gprCl2At-LiGdq4NjOeTncEGRBw&s" alt="Mapa Urban Central - Ambiente urbano futurístico com neons" class="w-full h-full object-cover group-hover:scale-110 transition duration-300"/>
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-3">
+                            <div class="font-bold">Urban Central</div>
+                        </div>
+                    </div>
+                    <div class="relative group overflow-hidden rounded-lg h-32">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFgpgo0V1Iz4LSw6Ax_Aqz2MkGlzMIRrwqUA&s" alt="Mapa Salty Shores - Arena na praia com pôr do sol" class="w-full h-full object-cover group-hover:scale-110 transition duration-300"/>
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-3">
+                            <div class="font-bold">Salty Shores</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Mechanics Section -->
+        <section class="card p-8 mb-12">
+            <h2 class="text-2xl font-bold mb-6 pb-2 border-b-2 border-primary">MECÂNICAS AVANÇADAS</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <div class="flex items-start">
+                    <div class="mechanics-icon">
+                        <i class="fas fa-fw fa-rocket"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold mb-2">Flip Reset</h3>
+                        <p class="opacity-90">Técnica avançada onde você recupera seu flip ao tocar todas as quatro rodas no teto ou bola. Requer precisão e tempo perfeito.</p>
+                        <div class="mt-3 flex space-x-2">
+                            <span class="px-2 py-1 bg-gray-700 rounded text-xs">Avançado</span>
+                            <span class="px-2 py-1 bg-gray-700 rounded text-xs">Aéreo</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex items-start">
+                    <div class="mechanics-icon">
+                        <i class="fas fa-fw fa-sync-alt"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold mb-2">Wave Dash</h3>
+                        <p class="opacity-90">Movimento que permite manter o momentum após cair de um pulo. Feito virando o carro lateralmente e fazendo um dodge para o chão.</p>
+                        <div class="mt-3 flex space-x-2">
+                            <span class="px-2 py-1 bg-gray-700 rounded text-xs">Intermediário</span>
+                            <span class="px-2 py-1 bg-gray-700 rounded text-xs">Ground Play</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex items-start">
+                    <div class="mechanics-icon">
+                        <i class="fas fa-fw fa-spinner"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold mb-2">Air Dribble</h3>
+                        <p class="opacity-90">Controle a bola no ar mantendo contato constante enquanto voa em direção ao gol adversário. Requer controle preciso de boost e stick.</p>
+                        <div class="mt-3 flex space-x-2">
+                            <span class="px-2 py-1 bg-gray-700 rounded text-xs">Intermediário</span>
+                            <span class="px-2 py-1 bg-gray-700 rounded text-xs">Aéreo</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex items-start">
+                    <div class="mechanics-icon">
+                        <i class="fas fa-fw fa-tachometer-alt"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold mb-2">Speed Flip</h3>
+                        <p class="opacity-90">Uma técnica de kickoff avançada que permite atingir a velocidade máxima mais rapidamente, essencial para ganhar a posse da bola.</p>
+                        <div class="mt-3 flex space-x-2">
+                            <span class="px-2 py-1 bg-gray-700 rounded text-xs">Avançado</span>
+                            <span class="px-2 py-1 bg-gray-700 rounded text-xs">Kickoff</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Community Section -->
+        <section class="card p-8 mb-12">
+            <h2 class="text-2xl font-bold mb-6 pb-2 border-b-2 border-primary">COMUNIDADE</h2>
+            
+            <div class="space-y-6">
+                <div class="comment-box bg-gray-800 p-4 rounded-lg pl-6">
+                    <div class="flex items-center mb-2">
+                        <img src="https://avatars.githubusercontent.com/u/12345?s=40&v=4" alt="User Avatar" class="w-8 h-8 rounded-full mr-3"/>
+                        <div>
+                            <h4 class="font-bold text-primary">ProPlayer2023</h4>
+                            <p class="text-xs opacity-75">Champion II • 2 hours ago</p>
+                        </div>
+                    </div>
+                    <p class="opacity-90">"Great profile! Your air dribbles are insane. Wanna 1v1 sometime?"</p>
+                    <div class="flex space-x-4 mt-3">
+                        <button class="text-primary hover:text-secondary transition-colors text-sm">👍 12</button>
+                        <button class="text-primary hover:text-secondary transition-colors text-sm">Reply</button>
+                    </div>
+                </div>
+                
+                <div class="comment-box bg-gray-800 p-4 rounded-lg pl-6">
+                    <div class="flex items-center mb-2">
+                        <img src="https://avatars.githubusercontent.com/u/67890?s=40&v=4" alt="User Avatar" class="w-8 h-8 rounded-full mr-3"/>
+                        <div>
+                            <h4 class="font-bold text-primary">RocketMaster</h4>
+                            <p class="text-xs opacity-75">Grand Champion • 5 hours ago</p>
+                        </div>
+                    </div>
+                    <p class="opacity-90">"Congrats on Champion III! Keep practicing those flip resets, you're on your way to GC!"</p>
+                    <div class="flex space-x-4 mt-3">
+                        <button class="text-primary hover:text-secondary transition-colors text-sm">👍 8</button>
+                        <button class="text-primary hover:text-secondary transition-colors text-sm">Reply</button>
+                    </div>
+                </div>
+                
+                <div class="comment-box bg-gray-800 p-4 rounded-lg pl-6">
+                    <div class="flex items-center mb-2">
+                        <img src="https://avatars.githubusercontent.com/u/11111?s=40&v=4" alt="User Avatar" class="w-8 h-8 rounded-full mr-3"/>
+                        <div>
+                            <h4 class="font-bold text-primary">FennecFan</h4>
+                            <p class="text-xs opacity-75">Diamond III • 1 day ago</p>
+                        </div>
+                    </div>
+                    <p class="opacity-90">"I'm a Fennec main too! What's your favorite camera setting? Trying to improve my rotation."</p>
+                    <div class="flex space-x-4 mt-3">
+                        <button class="text-primary hover:text-secondary transition-colors text-sm">👍 5</button>
+                        <button class="text-primary hover:text-secondary transition-colors text-sm">Reply</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 p-4 bg-gray-800 rounded-lg">
+                <h3 class="font-bold text-primary mb-4">Leave a Comment</h3>
+                <textarea class="w-full p-3 bg-gray-700 rounded-lg text-light placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary" rows="3" placeholder="Share your tips or invite to play..."></textarea>
+                <button class="mt-3 px-6 py-2 btn-primary text-white rounded-lg">Post Comment</button>
+            </div>
+        </section>
+        
+        <!-- Featured Video Section -->
+        <section class="card p-8 mb-12">
+            <h2 class="text-2xl font-bold mb-6 pb-2 border-b-2 border-primary">FEATURED VIDEO</h2>
+            
+            <div class="video-container mb-4">
+                <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Rocket League - sberse._. Best Plays" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <div>
+                <h3 class="text-lg font-bold text-primary mb-2">Best Plays - 2024 Season</h3>
+                <p class="opacity-90">Compilation of the best plays and most spectacular goals from the current season. Includes air dribbles, flip resets, and impossible saves!</p>
+            </div>
+        </section>
+        
+    </div>
+    
+    <!-- VLibras Scripts -->
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+        new window.VLibras.Widget('https://vlibras.gov.br/app');
+    </script>
+    
+    <!-- Page Scripts -->
+    <script>
+        // Theme switching functionality
+        function changeTheme(theme) {
+            document.body.className = `theme-${theme}`;
+        }
+        
+        // Music player functionality
+        const music = document.getElementById('music');
+        const playBtn = document.getElementById('playBtn');
+        
+        function toggleMusic() {
+            if (music.paused) {
+                music.play();
+                playBtn.textContent = 'PAUSE';
+            } else {
+                music.pause();
+                playBtn.textContent = 'PLAY';
+            }
+        }
+    </script>
+</body>
+</html>
+
